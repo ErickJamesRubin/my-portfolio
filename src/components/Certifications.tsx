@@ -1,61 +1,130 @@
+import { useState, useEffect } from 'react'
 import { useScrollReveal } from './useScrollReveal'
 import './Certifications.css'
 
-interface Cert {
+import devfestImg from '../assets/certs/devfest.png'
+import startupChallengeImg from '../assets/certs/startup-challenge.jpg'
+import spotTheScamImg from '../assets/certs/spot-the-scam.png'
+import scaleupBd108Img from '../assets/certs/scaleup-bd108.jpg'
+import nextgenWebImg from '../assets/certs/nextgen-web.png'
+import esp8266Img from '../assets/certs/esp8266.png'
+import pythonImg from '../assets/certs/python.jpg'
+import secureByDesignImg from '../assets/certs/secure-by-design.png'
+import ai296Img from '../assets/certs/ai296.jpg'
+import arduinoParticipationImg from '../assets/certs/arduino-participation.jpg'
+import arduinoAppearanceImg from '../assets/certs/arduino-appearance.jpg'
+
+interface Certificate {
   title: string
   issuer: string
   date: string
-  desc: string
-  color: string
+  type: string
+  image: string
 }
 
-const certs: Cert[] = [
+const certificates: Certificate[] = [
   {
-    title: 'Web Development Fundamentals',
-    issuer: 'Sample Platform — Replace with Actual Issuer',
-    date: '2024',
-    desc: 'Placeholder — update with your actual certification description once earned. Covers foundational web technologies and best practices.',
-    color: '#58a6ff',
+    title: 'DevFest 2026',
+    issuer: 'Google Developer Group Cagayan de Oro',
+    date: 'Nov 21, 2026',
+    type: 'Participation',
+    image: devfestImg,
   },
   {
-    title: 'IoT & Embedded Systems',
-    issuer: 'Sample Platform — Replace with Actual Issuer',
-    date: '2024',
-    desc: 'Placeholder — update with your actual certification description. Covers microcontroller programming, sensors, and wireless communication.',
-    color: '#2ea043',
+    title: 'Philippine Startup Challenge: Northern Mindanao Regional Pitching Competition',
+    issuer: 'DICT X',
+    date: 'Oct 22, 2026',
+    type: 'Participation',
+    image: startupChallengeImg,
   },
   {
-    title: 'Database Management',
-    issuer: 'Sample Platform — Replace with Actual Issuer',
-    date: '2024',
-    desc: 'Placeholder — update with your actual certification description. Covers relational database design, SQL, and optimization techniques.',
-    color: '#0969da',
+    title: 'Spot the Scam (Cyber Hygiene Fridays)',
+    issuer: 'DICT-NIR and ILCDB',
+    date: 'Oct 9, 2026',
+    type: 'Attendance',
+    image: spotTheScamImg,
   },
   {
-    title: 'JavaScript Advanced',
-    issuer: 'Sample Platform — Replace with Actual Issuer',
-    date: '2025',
-    desc: 'Placeholder — update with your actual certification description. Covers ES6+, async programming, design patterns, and modern tooling.',
-    color: '#f59f00',
+    title: 'Business Development 108: The Fundamentals of Business Development',
+    issuer: 'ScaleUp Training and Development',
+    date: 'Sep 19, 2026',
+    type: 'Participation',
+    image: scaleupBd108Img,
   },
   {
-    title: 'React & TypeScript',
-    issuer: 'Sample Platform — Replace with Actual Issuer',
-    date: '2025',
-    desc: 'Placeholder — update with your actual certification description. Covers component architecture, hooks, state management, and type safety.',
-    color: '#8957e5',
+    title: 'Next Generation Web Development Tools and Technologies',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'Sep 11, 2026',
+    type: 'Participation',
+    image: nextgenWebImg,
   },
   {
-    title: 'Cloud & Firebase',
-    issuer: 'Sample Platform — Replace with Actual Issuer',
-    date: '2025',
-    desc: 'Placeholder — update with your actual certification description. Covers Firebase services, cloud functions, authentication, and real-time databases.',
-    color: '#1a7f37',
+    title: 'ESP8266: Power-Up, Turning Ideas Into Smart Projects',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'Sep 9, 2026',
+    type: 'Participation',
+    image: esp8266Img,
+  },
+  {
+    title: 'Python Programming',
+    issuer: 'Project Tuklas Teknolohiya',
+    date: 'Aug 29, 2026',
+    type: 'Attendance',
+    image: pythonImg,
+  },
+  {
+    title: 'Secure by Design: UI and UX for Cybersecurity and IoT',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'Aug 19, 2026',
+    type: 'Participation',
+    image: secureByDesignImg,
+  },
+  {
+    title: 'AI 296 Graduate Seminar 2026: IntelliNext 2026',
+    issuer: 'University of the Philippines Diliman',
+    date: 'Mar 27, 2026',
+    type: 'Participation',
+    image: ai296Img,
+  },
+  {
+    title: 'Arduino Day Mindanao 2026',
+    issuer: 'University of Southeastern Philippines',
+    date: 'Mar 25, 2026',
+    type: 'Participation',
+    image: arduinoParticipationImg,
+  },
+  {
+    title: 'Arduino Day Mindanao 2026',
+    issuer: 'University of Southeastern Philippines',
+    date: 'Mar 25, 2026',
+    type: 'Appearance',
+    image: arduinoAppearanceImg,
   },
 ]
 
 export default function Certifications() {
   const ref = useScrollReveal()
+  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null)
+
+  useEffect(() => {
+    if (!selectedCert) return
+
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedCert(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [selectedCert])
 
   return (
     <main className="section certs-page" ref={ref}>
@@ -63,38 +132,74 @@ export default function Certifications() {
       <p className="section-subtitle fade-in">Learning milestones and continuing education</p>
       <div className="section-divider fade-in" />
 
-      <div className="certs-notice fade-in">
-        <span className="notice-icon">▸</span>
-        <span>These certificate placeholders are ready to be replaced as new credentials are earned.</span>
-      </div>
-
       <div className="certs-grid">
-        {certs.map((c, i) => (
-          <article key={i} className="cert-card fade-in" style={{ '--cert-color': c.color } as React.CSSProperties}>
-            <div className="cert-color-rule" />
-
-            <div className="cert-image-placeholder">
-              <div className="cert-image-inner">
-                <span className="cert-img-icon">▣</span>
-                <span className="cert-img-label">Certificate Image</span>
-                <span className="cert-img-hint">Replace with your actual certificate photo</span>
-              </div>
+        {certificates.map((c, i) => (
+          <article
+            key={i}
+            className="cert-card fade-in"
+            style={{
+              transitionDelay: `${i * 60}ms`,
+              animationDelay: `${i * 60}ms`,
+            }}
+            onClick={() => setSelectedCert(c)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setSelectedCert(c)
+              }
+            }}
+            tabIndex={0}
+            role="button"
+            aria-label={`View ${c.title} certificate`}
+          >
+            <div className="cert-img-box">
+              <img
+                src={c.image}
+                alt={c.title}
+                loading="lazy"
+                className="cert-card-img"
+              />
             </div>
 
             <div className="cert-info">
               <h3 className="cert-title">{c.title}</h3>
-              <div className="cert-meta">
-                <span className="cert-issuer">Issuer: {c.issuer}</span>
-                <span className="cert-date">Date: {c.date}</span>
+              <p className="cert-issuer">{c.issuer}</p>
+              <div className="cert-meta-row">
+                <span className="cert-date">{c.date}</span>
+                <span className="cert-badge">{c.type}</span>
               </div>
-              <p className="cert-desc">{c.desc}</p>
             </div>
-
-            <div className="cert-corner cert-corner-tl">◆</div>
-            <div className="cert-corner cert-corner-br">◆</div>
           </article>
         ))}
       </div>
+
+      {selectedCert && (
+        <div
+          className="cert-lightbox-overlay"
+          onClick={() => setSelectedCert(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            className="cert-lightbox-close"
+            onClick={(e) => {
+              e.stopPropagation()
+              setSelectedCert(null)
+            }}
+            aria-label="Close"
+          >
+            ✕
+          </button>
+          <div className="cert-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={selectedCert.image}
+              alt={selectedCert.title}
+              className="cert-lightbox-img"
+            />
+          </div>
+        </div>
+      )}
     </main>
   )
 }

@@ -1,5 +1,17 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './Projects.css'
+
+import certDevfest from '../assets/Screenshot 2026-11-22 202631.png'
+import certStartupChallenge from '../assets/Image 12.jpg'
+import certSpotTheScam from '../assets/Image 5.png'
+import certScaleup from '../assets/f1306f21-1b0e-4fbd-a925-2d0dc42dbc6a.jpg'
+import certNextgenWeb from '../assets/EPCPS (11).png'
+import certEsp8266 from '../assets/EPCPS (59).png'
+import certPython from '../assets/Image  5_Certificate of Attendance, Python Programming.jpg'
+import certSecureByDesign from '../assets/ECERT (2).png'
+import certAi296 from '../assets/Screenshot_20260909_224800_com_hihonor_hnoffice_PDFPhoneActivity1_edit_2784845938141988.jpg'
+import certArduinoParticipation from '../assets/Screenshot_20260909_224658_com_hihonor_hnoffice_PDFPhoneActivity1_edit_2784812378381792.jpg'
+import certArduinoAppearance from '../assets/Screenshot_20260909_224646_com_hihonor_hnoffice_PDFPhoneActivity0_edit_2784784347867845.jpg'
 
 type Tab = 'Projects' | 'Certificates' | 'Achievements' | 'Tech Stack'
 const TABS: Tab[] = ['Projects', 'Certificates', 'Achievements', 'Tech Stack']
@@ -59,13 +71,104 @@ const projects: Project[] = [
   },
 ]
 
-const certs = [
-  { title: 'Web Development Fundamentals', issuer: 'Sample Platform', date: '2024', icon: '🌐', color: '#2f6bff' },
-  { title: 'IoT & Embedded Systems',        issuer: 'Sample Platform', date: '2024', icon: '🔌', color: '#22c55e' },
-  { title: 'Database Management',            issuer: 'Sample Platform', date: '2024', icon: '🗄️', color: '#0ea5e9' },
-  { title: 'JavaScript Advanced',            issuer: 'Sample Platform', date: '2025', icon: '⚡', color: '#f59e0b' },
-  { title: 'React & TypeScript',             issuer: 'Sample Platform', date: '2025', icon: '⚛️', color: '#8b5cf6' },
-  { title: 'Cloud & Firebase',               issuer: 'Sample Platform', date: '2025', icon: '☁️', color: '#10b981' },
+interface Certificate {
+  title: string
+  issuer: string
+  date: string
+  type: 'Participation' | 'Attendance' | 'Appearance'
+  image: string
+  color: string
+}
+
+const certificates: Certificate[] = [
+  {
+    title: 'DevFest 2026',
+    issuer: 'Google Developer Group Cagayan de Oro',
+    date: 'Nov 21, 2026',
+    type: 'Participation',
+    image: certDevfest,
+    color: '#2f6bff',
+  },
+  {
+    title: 'Philippine Startup Challenge: Northern Mindanao Regional Pitching Competition',
+    issuer: 'DICT X',
+    date: 'Oct 22, 2026',
+    type: 'Participation',
+    image: certStartupChallenge,
+    color: '#0ea5e9',
+  },
+  {
+    title: 'Spot the Scam (Cyber Hygiene Fridays)',
+    issuer: 'DICT-NIR and ILCDB',
+    date: 'Oct 9, 2026',
+    type: 'Attendance',
+    image: certSpotTheScam,
+    color: '#22c55e',
+  },
+  {
+    title: 'Business Development 108: The Fundamentals of Business Development',
+    issuer: 'ScaleUp Training and Development',
+    date: 'Sep 19, 2026',
+    type: 'Participation',
+    image: certScaleup,
+    color: '#f59e0b',
+  },
+  {
+    title: 'Next Generation Web Development Tools and Technologies',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'Sep 11, 2026',
+    type: 'Participation',
+    image: certNextgenWeb,
+    color: '#8b5cf6',
+  },
+  {
+    title: 'ESP8266: Power-Up, Turning Ideas Into Smart Projects',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'Sep 9, 2026',
+    type: 'Participation',
+    image: certEsp8266,
+    color: '#10b981',
+  },
+  {
+    title: 'Python Programming',
+    issuer: 'Project Tuklas Teknolohiya',
+    date: 'Aug 29, 2026',
+    type: 'Attendance',
+    image: certPython,
+    color: '#3b82f6',
+  },
+  {
+    title: 'Secure by Design: UI and UX for Cybersecurity and IoT',
+    issuer: 'Ethel Programming Computer Programming Services',
+    date: 'Aug 19, 2026',
+    type: 'Participation',
+    image: certSecureByDesign,
+    color: '#ec4899',
+  },
+  {
+    title: 'AI 296 Graduate Seminar 2026: IntelliNext 2026',
+    issuer: 'University of the Philippines Diliman',
+    date: 'Mar 27, 2026',
+    type: 'Participation',
+    image: certAi296,
+    color: '#6366f1',
+  },
+  {
+    title: 'Arduino Day Mindanao 2026',
+    issuer: 'University of Southeastern Philippines',
+    date: 'Mar 25, 2026',
+    type: 'Participation',
+    image: certArduinoParticipation,
+    color: '#14b8a6',
+  },
+  {
+    title: 'Arduino Day Mindanao 2026',
+    issuer: 'University of Southeastern Philippines',
+    date: 'Mar 25, 2026',
+    type: 'Appearance',
+    image: certArduinoAppearance,
+    color: '#f97316',
+  },
 ]
 
 const techStack = [
@@ -86,6 +189,27 @@ const techStack = [
 
 export default function Projects() {
   const [tab, setTab] = useState<Tab>('Projects')
+  const [activeCert, setActiveCert] = useState<Certificate | null>(null)
+
+  useEffect(() => {
+    if (!activeCert) return
+
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveCert(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [activeCert])
 
   return (
     <div className="portfolio-wrap section-wrap section-pad">
@@ -133,17 +257,41 @@ export default function Projects() {
       {/* Certificates */}
       {tab === 'Certificates' && (
         <div className="port-grid">
-          {certs.map((c, i) => (
-            <article key={i} className="glass port-card cert-card" style={{ '--cc': c.color } as React.CSSProperties}>
+          {certificates.map((c, i) => (
+            <article
+              key={i}
+              className="glass port-card cert-card"
+              style={{
+                '--cc': c.color,
+                animationDelay: `${i * 60}ms`,
+              } as React.CSSProperties}
+              onClick={() => setActiveCert(c)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setActiveCert(c)
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label={`View ${c.title} certificate`}
+            >
               <div className="cert-top-bar" />
-              <div className="cert-img-block">
-                <span className="cert-big-icon">{c.icon}</span>
-                <span className="cert-img-title">{c.title}</span>
-                <span className="cert-img-sub">{c.issuer} · {c.date}</span>
+              <div className="cert-img-box">
+                <img
+                  src={c.image}
+                  alt={c.title}
+                  loading="lazy"
+                  className="cert-img"
+                />
               </div>
               <div className="cert-body">
-                <h3 className="port-title">{c.title}</h3>
-                <p className="port-desc" style={{ marginTop: '0.4rem' }}>{c.issuer} · {c.date}</p>
+                <h3 className="cert-title">{c.title}</h3>
+                <p className="cert-issuer">{c.issuer}</p>
+                <div className="cert-meta-row">
+                  <span className="cert-date">{c.date}</span>
+                  <span className="cert-badge">{c.type}</span>
+                </div>
               </div>
             </article>
           ))}
@@ -167,6 +315,35 @@ export default function Projects() {
               <span className="tech-name">{t.name}</span>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Certificate Lightbox */}
+      {activeCert && (
+        <div
+          className="cert-lightbox-overlay"
+          onClick={() => setActiveCert(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            className="cert-lightbox-close"
+            onClick={(e) => {
+              e.stopPropagation()
+              setActiveCert(null)
+            }}
+            aria-label="Close"
+          >
+            ✕
+          </button>
+          <div className="cert-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={activeCert.image}
+              alt={activeCert.title}
+              className="cert-lightbox-img"
+            />
+          </div>
         </div>
       )}
     </div>

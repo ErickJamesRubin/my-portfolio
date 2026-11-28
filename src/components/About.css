@@ -80,11 +80,69 @@
   box-shadow: 0 0 0 6px rgba(47,107,255,0.1), 0 20px 48px rgba(0,0,0,0.5);
 }
 
+.photo-reveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
 .about-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  border-radius: 50%;
+  display: block;
+}
+
+.photo-emoji {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  font-size: 72px;
+  line-height: 1;
+  user-select: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  scale: 0;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+}
+
+.photo-reveal:hover .photo-emoji,
+.photo-reveal.revealed .photo-emoji,
+.photo-emoji.visible {
+  scale: 1;
+}
+
+@keyframes emojiPop {
+  0% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.3;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.photo-emoji.pop {
+  animation: emojiPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-emoji {
+    transition: none !important;
+    animation: none !important;
+  }
+  .photo-emoji.pop {
+    animation: none !important;
+  }
 }
 
 /* Right */
